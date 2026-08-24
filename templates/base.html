@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}AgriGuard AI{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="navbar">
+<div class="container nav-inner">
+<a href="{{ url_for('home') }}" class="logo"><span class="logo-icon">🌱</span><span>AgriGuard <span class="logo-accent">AI</span></span></a>
+<nav class="nav-links">
+<a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">🏠 Home</a>
+<a class="nav-link {% if request.endpoint in ['analyze','results'] %}active{% endif %}" href="{{ url_for('analyze') }}">🔎 Analyze</a>
+<a class="nav-link {% if request.endpoint in ['farms','dashboard'] %}active{% endif %}" href="{{ url_for('farms') }}">🌱 My Farms</a>
+<a class="nav-add" href="{{ url_for('farm_page') }}">＋ Add Farm</a>
+</nav>
+</div>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="container">AgriGuard AI · AI-powered crop health monitoring</div></footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

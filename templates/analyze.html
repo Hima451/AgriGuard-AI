@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Analyze Crop | AgriGuard AI{% endblock %}
+{% block content %}
+<section class="page container">
+<div class="page-head"><div class="eyebrow">AI crop monitoring</div><h1>Analyze your crop</h1><p>Select your farm, upload a clear crop image, and let AgriGuard AI generate an assisted health screening.</p></div>
+{% if not farms %}
+<div class="card empty"><div style="font-size:60px;">🌱</div><h2>Create a farm first</h2><p>You need a farm profile before you can upload an image.</p><a href="{{ url_for('farm_page') }}" class="btn btn-primary">＋ Add Farm</a></div>
+{% else %}
+<form id="uploadForm" class="card upload-card" method="POST" action="{{ url_for('upload_crop') }}" enctype="multipart/form-data">
+<div class="form-group"><label for="farm_id">1. Select your farm</label><select class="form-control" id="farm_id" name="farm_id" required><option value="">Choose a farm</option>{% for farm in farms %}<option value="{{ farm['id'] }}">{{ farm['farm_name'] }} · {{ farm['crop'] }} · {{ farm['location'] }}</option>{% endfor %}</select></div>
+<div class="form-group"><label>2. Upload crop image</label><div class="upload-zone"><div style="font-size:52px;">📷</div><h3>Upload a clear crop photo</h3><p class="muted">JPG, JPEG or PNG · Maximum 10 MB</p><label class="file-label" for="crop_image" id="fileName">Choose a crop image</label><input id="crop_image" name="crop_image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required><img id="imagePreview" class="preview" alt="Selected crop preview"></div></div>
+<button id="analyzeButton" class="btn btn-primary" type="submit">🌾 Analyze Crop</button>
+<div id="loadingMessage" class="loading">🌱 AgriGuard AI is analyzing your crop. Please wait...</div>
+</form>
+{% endif %}
+</section>
+{% endblock %}

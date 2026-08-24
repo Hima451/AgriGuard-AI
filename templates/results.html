@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Analysis Result | AgriGuard AI{% endblock %}
+{% block content %}
+<section class="page container">
+<div class="page-head"><div class="eyebrow">AI analysis result</div><h1>Crop health report</h1><p>{{ analysis["farm_name"] }} · {{ analysis["crop"] }} · {{ analysis["location"] }}</p></div>
+<div class="results-layout">
+<div class="card" style="padding:18px;">{% if analysis["image_path"] %}<img class="result-image" src="{{ analysis['image_path'] }}" alt="Analyzed crop">{% else %}<div class="empty">No image available.</div>{% endif %}</div>
+<div class="card result-main"><div class="result-title"><div><div class="muted">Detected condition</div><h1>{{ analysis["disease"] }}</h1></div><div class="result-badge">{{ analysis["severity"] }}</div></div>
+<div class="result-score"><div class="muted">RISK SCORE</div><div class="score-number">{{ analysis["risk_score"] }}</div><div class="muted">out of 100</div><div class="progress"><div class="progress-bar" style="width:{{ analysis['risk_score']|default(0) }}%;"></div></div></div>
+<div class="result-section"><h3>AI confidence</h3><p>{{ analysis["confidence"] }}%</p></div>
+<div class="result-section"><h3>What the AI found</h3><p>{{ analysis["explanation"] }}</p></div>
+<div class="result-section"><h3>Recommendation</h3><p>{{ analysis["recommendation"] }}</p></div>
+<div class="actions"><a href="{{ url_for('dashboard', farm_id=analysis['farm_id']) }}" class="btn btn-primary">← Back to Dashboard</a><a href="{{ url_for('analyze') }}" class="btn btn-secondary">Analyze Another</a></div>
+</div></div>
+</section>
+{% endblock %}

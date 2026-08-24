@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}AgriGuard AI | Home{% endblock %}
+{% block content %}
+<section class="hero container">
+<div>
+<div class="eyebrow">AI-powered crop monitoring</div>
+<h1>Smarter farming.<br><span>Healthier crops.</span></h1>
+<p>AgriGuard AI helps farmers monitor crop health, screen crop images for visible conditions, and make better farming decisions with AI-assisted insights.</p>
+<div class="actions">
+<a href="{{ url_for('analyze') }}" class="btn btn-primary">🌾 Analyze Crop →</a>
+<a href="{{ url_for('farm_page') }}" class="btn btn-secondary">＋ Add Your Farm</a>
+</div>
+</div>
+<div class="hero-visual"><div class="plant">🌱</div></div>
+</section>
+<section class="section container">
+<div class="stats">
+<div class="stat-card"><div class="stat-icon">🌱</div><div class="stat-label">Crop Health</div><div class="stat-value">Monitored</div><div class="muted">Farm-specific tracking</div></div>
+<div class="stat-card"><div class="stat-icon">🔬</div><div class="stat-label">AI Analysis</div><div class="stat-value">Fast</div><div class="muted">Image-based screening</div></div>
+<div class="stat-card"><div class="stat-icon">🛡️</div><div class="stat-label">Monitoring</div><div class="stat-value">{{ farms|length }} Farms</div><div class="muted">{{ analysis_count }} analyses recorded</div></div>
+</div>
+</section>
+<section class="section container">
+<h2 class="section-title">How AgriGuard AI works</h2>
+<p class="section-subtitle">A simple three-step crop monitoring workflow.</p>
+<div class="stats">
+<div class="stat-card"><div class="stat-icon">01</div><h3>Select your farm</h3><p class="muted">Keep crop, location and growth-stage information together.</p></div>
+<div class="stat-card"><div class="stat-icon">02</div><h3>Upload an image</h3><p class="muted">Upload a clear JPG or PNG image of the crop.</p></div>
+<div class="stat-card"><div class="stat-icon">03</div><h3>Review AI insights</h3><p class="muted">See risk, confidence, explanation and practical recommendations.</p></div>
+</div>
+</section>
+{% endblock %}

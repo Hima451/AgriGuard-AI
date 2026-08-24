@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My Farms | AgriGuard AI{% endblock %}
+{% block content %}
+<section class="page container">
+<div class="page-head"><div class="eyebrow">Farm management</div><h1>My Farms</h1><p>View your farms and open their monitoring dashboards.</p></div>
+{% if farms %}
+<div class="farm-grid">
+{% for farm in farms %}
+<article class="card farm-card"><div class="farm-card-top"><div class="farm-icon">🌱</div><span class="badge">Active</span></div><h3>{{ farm["farm_name"] }}</h3><div class="muted">{{ farm["farmer_name"] }}</div><div class="meta"><div>📍 {{ farm["location"] }}</div><div>🌾 {{ farm["crop"] }}</div><div>🌿 {{ farm["growth_stage"] }}</div></div><a class="btn btn-primary" href="{{ url_for('dashboard', farm_id=farm['id']) }}">Open Dashboard →</a></article>
+{% endfor %}
+</div>
+{% else %}
+<div class="card empty"><div style="font-size:60px;">🌱</div><h2>No farms yet</h2><p>Create your first farm to start monitoring crops.</p><a href="{{ url_for('farm_page') }}" class="btn btn-primary">＋ Add Farm</a></div>
+{% endif %}
+</section>
+{% endblock %}
